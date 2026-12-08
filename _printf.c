@@ -33,10 +33,7 @@ int _printf(const char *format, ...)
 		}
 
 		format++;
-		/*if it is % but last index break*/
-		if (*format == '\0')
-			break;
-		/*if not last index enter switch*/
+
 		switch (*format)
 		{
 			case 'c':
