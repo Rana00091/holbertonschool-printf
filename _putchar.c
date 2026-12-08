@@ -1,10 +1,10 @@
 #include "main.h"
 
 /**
- * print_char - Prints a character conversion.
- * @c: Character value retrieved for the %c specifier.
+ * _putchar - Writes one character to standard output.
+ * @c: Character to write.
  *
- * Return: Number of characters printed.
+ * Return: 1 on success, or -1 on error.
  */
 int _putchar(char c)
 {
