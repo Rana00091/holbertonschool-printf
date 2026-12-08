@@ -1,4 +1,4 @@
-#include <unistd.h>
+#include "main.h"
 
 /**
  * print_hex - Prints an unsigned integer in hexadecimal.
