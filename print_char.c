@@ -8,5 +8,5 @@
  */
 int print_char(int c)
 {
-	
+	return (_putchar(c));
 }
