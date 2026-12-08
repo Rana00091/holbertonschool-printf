@@ -9,9 +9,18 @@
 int print_string(char *str)
 {
 	int count = 0;
+	int i = 0;
 
 	if (str == NULL)
-		return (0);
+	{
+		char s[7] = "(null)";
+		while (s[i] != '\0')
+			{
+				_putchar(s[i]);
+				i++;
+			}
+		return (i);
+	}
 	
 	while (str[count] != '\0')
 		{
