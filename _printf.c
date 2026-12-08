@@ -35,12 +35,6 @@ int _printf(const char *format, ...)
 
 		if (*format == '\0')
 		{
-			if (_putchar('%') == -1)
-			{
-				va_end(ap);
-				return (-1);
-			}
-			count++;
 			break;
 		}
 
