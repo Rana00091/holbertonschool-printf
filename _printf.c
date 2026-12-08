@@ -19,6 +19,11 @@ int _printf(const char *format, ...)
 
 	while (*format)
 	{
+		if (*format == '\0')
+		{
+			break;
+		}
+
 		if (*format != '%')
 		{
 			if (_putchar(*format) == -1)
@@ -32,11 +37,6 @@ int _printf(const char *format, ...)
 		}
 
 		format++;
-
-		if (*format == '\0')
-		{
-			return (0);
-		}
 
 		switch (*format)
 		{
