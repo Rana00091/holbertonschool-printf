@@ -31,10 +31,10 @@ int _printf(const char *format, ...)
 			format++;
 			continue;
 		}
-		
-		if (*format == '%' || *(format + 1 ) == '\0')
+
+		format++;
+		if (*format == '\0')
 			return (0);
-		/*format++;*/
 
 		switch (*format)
 		{
