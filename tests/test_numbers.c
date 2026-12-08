@@ -1,11 +1,5 @@
-#include <unistd.h>
-#include <limits.h>
 #include "../main.h"
 
-int print_number(int n);
-int print_unsigned(unsigned int n);
-int print_octal(unsigned int n);
-int print_hex(unsigned int n, int uppercase);
 
 /**
  * main - Tests numeric printing functions.
