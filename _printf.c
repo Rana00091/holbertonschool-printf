@@ -35,7 +35,7 @@ int _printf(const char *format, ...)
 		format++;
 		/*if it is % but last index break*/
 		if (*format == '\0')
-			break;
+			return (0);
 		/*if not last index enter switch*/
 		switch (*format)
 		{
