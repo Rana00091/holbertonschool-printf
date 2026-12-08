@@ -8,5 +8,15 @@
  */
 int print_string(char *str)
 {
+	int count = 0;
+
+	if (str == NULL)
+		return (0);
 	
+	while (str[count] != '\0')
+		{
+			_putchar(str[count]);
+			count++;
+		}
+	return (count);
 }
