@@ -1,80 +1,96 @@
-# include "main.h"
+#include "main.h"
 
 /**
  * _printf - Parses a format string and prints the requested output.
  * @format: Format string containing ordinary characters and specifiers.
  *
- * Return: Number of characters printed, or -1 on error if implemented.
+ * Return: Number of characters printed, or -1 on error.
  */
 int _printf(const char *format, ...)
 {
 	int count = 0;
+	int printed = 0;
 	va_list ap;
 
-	if (format ==  NULL)
-		return (0);
+	if (format == NULL)
+		return (-1);
 
 	va_start(ap, format);
 
 	while (*format)
+	{
+		if (*format != '%')
 		{
-			if (*format == '%')
+			if (_putchar(*format) == -1)
 			{
-				format++;
-
-				switch(*format)
-					{
-						case 'c':
-							{
-								char c = va_arg(ap, int);
-								print_char(c);
-								break;
-							}
-						case 's':
-							{
-								char s = va_arg(ap, char *);
-								print_string(s);
-								break;
-							}
-						case 'd':
-							{
-								int d = va_arg(ap, int);
-								print_char(d);
-								break;
-							}
-						case 'u':
-							{
-								int u = va_arg(ap, int);
-								print_unsigned(d);
-								break;
-							}
-						case 'o':
-							{
-								int o = va_arg(ap, int);
-								print_octal(o);
-								break;
-							}
-						case 'b':
-							{
-								int b = va_arg(ap, int);
-								print_binary(b);
-								break;
-							}
-						case 'x':
-							{
-								int b = va_arg(ap, int);
-								print_binary(b);
-								break;
-							}
-						default :
-							{
-								_putchar(*format);
-								break;
-							}
-						
-					}
+				va_end(ap);
+				return (-1);
 			}
 			count++;
+			format++;
+			continue;
 		}
+
+		format++;
+
+		if (*format == '\0')
+		{
+			if (_putchar('%') == -1)
+			{
+				va_end(ap);
+				return (-1);
+			}
+			count++;
+			break;
+		}
+
+		switch (*format)
+		{
+			case 'c':
+				printed = print_char(va_arg(ap, int));
+				break;
+			case 's':
+				printed = print_string(va_arg(ap, char *));
+				break;
+			case 'd':
+			case 'i':
+				printed = print_number(va_arg(ap, int));
+				break;
+			case 'u':
+				printed = print_unsigned(va_arg(ap, unsigned int));
+				break;
+			case 'o':
+				printed = print_octal(va_arg(ap, unsigned int));
+				break;
+			case 'b':
+				printed = print_binary(va_arg(ap, unsigned int));
+				break;
+			case 'x':
+				printed = print_hex(va_arg(ap, unsigned int), 0);
+				break;
+			case 'X':
+				printed = print_hex(va_arg(ap, unsigned int), 1);
+				break;
+			case '%':
+				printed = _putchar('%');
+				break;
+			default:
+				printed = _putchar('%');
+				if (printed != -1)
+					printed += _putchar(*format);
+				break;
+		}
+
+		if (printed < 0)
+		{
+			va_end(ap);
+			return (-1);
+		}
+
+		count += printed;
+		format++;
+	}
+
 	va_end(ap);
+	return (count);
 }
