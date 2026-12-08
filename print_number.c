@@ -1,4 +1,4 @@
-#include <unistd.h>
+#include "main.h"
 
 /**
  * print_decimal_digits - Prints unsigned decimal digits.
