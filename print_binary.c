@@ -17,13 +17,15 @@ int print_binary(unsigned int n)
 			buffer[i] = '0' + (n % 2);
 			n = n / 2;
 			i++;
-		} while (n != 0)
+		} while (n != 0);
 	count =  i;
 	
 	while (i > 0)
 		{
 			i--;
 
-			if(_putchar
+			if (_putchar(buffer[i]) != 1)
+				return (-1);
 		}
+	return (count);
 }
