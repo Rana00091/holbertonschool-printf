@@ -35,6 +35,7 @@ int _printf(const char *format, ...)
 
 		if (*format == '\0')
 		{
+			count++;
 			break;
 		}
 
