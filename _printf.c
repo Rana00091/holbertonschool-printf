@@ -19,13 +19,9 @@ int _printf(const char *format, ...)
 
 	while (*format)
 	{
-		if (*format == '\0')
-		{
-			break;
-		}
-
 		if (*format != '%')
 		{
+			/*to print normall char*/
 			if (_putchar(*format) == -1)
 			{
 				va_end(ap);
@@ -37,7 +33,10 @@ int _printf(const char *format, ...)
 		}
 
 		format++;
-
+		/*if it is % but last index break*/
+		if (*format == '\0')
+			break;
+		/*if not last index enter switch*/
 		switch (*format)
 		{
 			case 'c':
@@ -69,12 +68,13 @@ int _printf(const char *format, ...)
 				printed = _putchar('%');
 				break;
 			default:
+				/*to handel any weird input after %*/
 				printed = _putchar('%');
 				if (printed != -1)
 					printed += _putchar(*format);
 				break;
 		}
-
+		/*error if no printed */
 		if (printed < 0)
 		{
 			va_end(ap);
