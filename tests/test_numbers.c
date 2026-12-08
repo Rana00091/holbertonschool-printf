@@ -1,5 +1,6 @@
 #include <unistd.h>
 #include <limits.h>
+#include "main.h"
 
 int print_number(int n);
 int print_unsigned(unsigned int n);
