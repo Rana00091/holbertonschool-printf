@@ -33,7 +33,10 @@ int _printf(const char *format, ...)
 		}
 
 		if (*(format + 1) == '\0')
-			return (0);
+		{
+			va_end(ap);
+			return (-1);
+		}
 
 		format++;
 		
