@@ -60,9 +60,6 @@ int _printf(const char *format, ...)
 				printed = print_hex(va_arg(ap, unsigned int), 1);
 				break;
 			case '%':
-			    if (is_lone_percent(format))
-			        break;
-			
 			    printed = _putchar('%');
 			    break;
 			default:
