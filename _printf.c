@@ -33,7 +33,7 @@ int _printf(const char *format, ...)
 		}
 
 		if (*(format + 1) == '\0')
-			break;
+			return (0);
 
 		format++;
 		
