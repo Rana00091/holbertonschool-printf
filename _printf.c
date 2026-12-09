@@ -31,6 +31,10 @@ int _printf(const char *format, ...)
 			format++;
 			continue;
 		}
+
+		if (*(format + 1) == '\0')
+			break;
+
 		format++;
 		
 		switch (*format)
