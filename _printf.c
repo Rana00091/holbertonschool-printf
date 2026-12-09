@@ -31,7 +31,8 @@ int _printf(const char *format, ...)
 			format++;
 			continue;
 		}
-
+		format++;
+		
 		switch (*format)
 		{
 			case 'c':
