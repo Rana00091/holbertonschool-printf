@@ -1,0 +1,8 @@
+Letter: R
+Word: Holberton
+Number: 305
+Negative: -42
+Binary of 5: 101
+Percent: %
+Hello
+Hello returned 6

@@ -71,11 +71,21 @@ int _printf(const char *format, ...)
 			    printed = _putchar('%');
 			    break;
 			default:
-				/*to handel any weird input after %*/
+				/*to handel any weird input after % #Fixed*/
 				printed = _putchar('%');
 				if (printed != -1)
-					printed += _putchar(*format);
-				break;
+				{
+					if (_putchar(*format) == -1)
+						printed = -1;
+					else
+						printed = 2;
+				}break;
+
+				/*#bug*/
+				/**printed = _putchar('%');
+				*if (printed != -1)
+				*	printed += _putchar(*format);
+				*break;*/
 		}
 		/*error if no printed */
 		if (printed < 0)

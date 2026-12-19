@@ -1,0 +1,4 @@
+%
+Number returned -1
+String returned 5
+Unknown returned 0
